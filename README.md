@@ -1,128 +1,46 @@
 <p align="center">
-  <img src="public/images/trypost/logo-dark.png" alt="TryPost" width="190">
+  <img src="public/images/trypost/logo-light.png" alt="OtalkPost" width="190">
 </p>
 
-<h1 align="center">Open-source social media scheduler built for humans and AI agents.</h1>
+<h1 align="center">사람과 AI 에이전트가 함께 쓰는 소셜 미디어 예약 게시 서비스</h1>
 
 <p align="center">
-  Let your AI agents create, schedule and publish posts to every network through MCP or the REST API,<br/>
-  or write them yourself in a composer your team will love.
-</p>
-
-<p align="center">
-  <a href="https://github.com/trypostit/trypost/stargazers"><img src="https://img.shields.io/github/stars/trypostit/trypost?style=flat-square&color=7c3aed&labelColor=0a0a0a" alt="Stars"></a>
-  <a href="https://github.com/trypostit/trypost/blob/main/LICENSE.md"><img src="https://img.shields.io/badge/license-AGPL--3.0-7c3aed?style=flat-square&labelColor=0a0a0a" alt="License"></a>
-  <a href="https://github.com/trypostit/trypost/releases"><img src="https://img.shields.io/github/v/release/trypostit/trypost?style=flat-square&color=7c3aed&labelColor=0a0a0a" alt="Release"></a>
-  <a href="https://trypost.it/discord"><img src="https://img.shields.io/badge/discord-join-7c3aed?style=flat-square&labelColor=0a0a0a&logo=discord&logoColor=white" alt="Discord"></a>
-</p>
-
-<p align="center">
-  <a href="https://trypost.it"><b>Try TryPost Cloud</b></a> &nbsp;&bull;&nbsp;
-  <a href="https://docs.trypost.it">Documentation</a> &nbsp;&bull;&nbsp;
-  <a href="https://trypost.it/discord">Discord</a> &nbsp;&bull;&nbsp;
-  <a href="https://github.com/trypostit/trypost/discussions">Community</a>
-</p>
-
-<p align="center">
-  <img src="public/images/github/calendar.png" alt="TryPost calendar with a month of posts across eight channels" width="100%">
+  <a href="https://otalkpost.com"><b>OtalkPost</b></a> &nbsp;&bull;&nbsp;
+  <a href="https://app.otalkpost.com">앱</a> &nbsp;&bull;&nbsp;
+  <a href="https://docs.otalkpost.com">문서</a> &nbsp;&bull;&nbsp;
+  <a href="mailto:team@okr.best">문의</a>
 </p>
 
 ---
 
-## Two ways to post, one place to run it
+OtalkPost는 여러 소셜 네트워크의 게시물을 한곳에서 작성하고 예약하고 발행하는 서비스입니다.
+팀은 웹 앱의 작성기, 캘린더, 게시 대기열, 승인 기능으로 일하고, Claude 같은 AI 앱은 MCP와 REST API로 같은 일을 합니다.
 
-Most posts on TryPost are no longer written by hand. They come from AI agents and scripts. The rest come from teams who still want a great editor, a calendar and someone to approve before anything goes live. TryPost is built for both.
+## 주요 기능
 
-### 🤖 For AI agents: MCP and REST API
+- **작성기:** 한 번 쓰고 네트워크마다 맞게 다듬으며, 게시물마다 미리보기를 봅니다.
+- **캘린더와 게시 대기열:** 채널마다 게시 시간을 정해 두면 새 게시물이 다음 빈 시간에 들어갑니다.
+- **승인:** 승인이 필요한 구성원의 게시물은 관리자가 승인한 뒤 발행됩니다.
+- **워크스페이스:** 고객이나 브랜드마다 채널, 구성원, 설정을 나눕니다.
+- **AI 연결(MCP)과 REST API:** AI 앱과 스크립트가 게시물 작성, 예약, 미디어 업로드, 분석 조회를 합니다.
+- **분석:** 채널과 게시물별 팔로워, 도달, 참여를 이전 기간과 비교합니다.
 
-Connect Claude, ChatGPT, Cursor or any MCP client and ask in plain words:
+지원 네트워크: Instagram, TikTok, LinkedIn, X, YouTube, Facebook, Threads, Pinterest, Bluesky, Mastodon, Discord, Telegram, Google 비즈니스 프로필.
 
-> *"Write a week of posts about our spring tours for Instagram, LinkedIn and X, add them to each channel's queue and show me the Instagram insights for last month."*
+## 개발 환경
 
-- **MCP server** with 80+ tools: posts, media, queues, ideas, labels, signatures, analytics and more. [Connect your assistant &rarr;](https://docs.trypost.it/ai/introduction)
-- **REST API** for your own scripts and automations: create posts in batch, upload media, read metrics, receive webhooks. [API reference &rarr;](https://docs.trypost.it/api-reference/introduction)
-- Everything the app can do, your agent can do. Same rules, same limits, same approvals.
+Docker Compose로 실행합니다. 처음 실행하면 의존성 설치, 마이그레이션, 키 생성이 자동으로 진행됩니다.
 
-### ✍️ For teams: the web app
+```bash
+docker compose up -d --build
+```
 
-- **Composer** that writes once and adapts per network, with a live preview of every post and an AI assistant to rephrase, shorten or expand.
-- **Calendar and queues**: drop posts on each channel's posting times, drag to reschedule, see the whole month at a glance.
-- **Approvals**: members who need a review send posts for approval, and admins approve or reject in one click. Built for agencies running many brands.
-- **Workspaces** to keep every client or brand apart, with its own channels, members and settings.
+앱은 http://localhost:8000, 메일 확인(Mailpit)은 http://localhost:8025 에서 엽니다.
+개발 절차와 품질 게이트는 [운영 문서](spec-docs/workflow.md)를 따릅니다.
 
-## A closer look
+## 원본과 라이선스
 
-<p align="center">
-  <img src="public/images/github/queue.png" alt="A channel queue with scheduled posts and labels" width="100%">
-  <br/><sub><b>Queues.</b> Set each channel's posting times once. New posts take the next free slot.</sub>
-</p>
-
-<p align="center">
-  <img src="public/images/github/ideas.png" alt="Ideas board in dark mode with cards in To Do, In Progress and Done" width="100%">
-  <br/><sub><b>Ideas board, in dark mode.</b> Collect ideas, move them through your stages and turn them into posts.</sub>
-</p>
-
-<p align="center">
-  <img src="public/images/github/insights.png" alt="Channel insights compared with the previous period" width="100%">
-  <br/><sub><b>Insights.</b> Followers, reach and engagement per channel and per post, compared with the previous period.</sub>
-</p>
-
-## Supported networks
-
-Every post is published natively through each network's official API. No reminders, no "finish in the mobile app".
-
-<p align="center">
-  <img src="public/images/github/networks/instagram.png" width="44" alt="Instagram" title="Instagram">&nbsp;
-  <img src="public/images/github/networks/tiktok.png" width="44" alt="TikTok" title="TikTok">&nbsp;
-  <img src="public/images/github/networks/linkedin.png" width="44" alt="LinkedIn" title="LinkedIn">&nbsp;
-  <img src="public/images/github/networks/x.png" width="44" alt="X" title="X">&nbsp;
-  <img src="public/images/github/networks/youtube.png" width="44" alt="YouTube" title="YouTube">&nbsp;
-  <img src="public/images/github/networks/facebook.png" width="44" alt="Facebook" title="Facebook">&nbsp;
-  <img src="public/images/github/networks/threads.png" width="44" alt="Threads" title="Threads">&nbsp;
-  <img src="public/images/github/networks/bluesky.png" width="44" alt="Bluesky" title="Bluesky">&nbsp;
-  <img src="public/images/github/networks/pinterest.png" width="44" alt="Pinterest" title="Pinterest">&nbsp;
-  <img src="public/images/github/networks/mastodon.png" width="44" alt="Mastodon" title="Mastodon">&nbsp;
-  <img src="public/images/github/networks/google_business.png" width="44" alt="Google Business" title="Google Business">&nbsp;
-  <img src="public/images/github/networks/telegram.png" width="44" alt="Telegram" title="Telegram">&nbsp;
-  <img src="public/images/github/networks/discord.png" width="44" alt="Discord" title="Discord">&nbsp;
-</p>
-
-<p align="center"><sub>Instagram &middot; TikTok &middot; LinkedIn &middot; X &middot; YouTube &middot; Facebook &middot; Threads &middot; Bluesky &middot; Pinterest &middot; Mastodon &middot; Google Business &middot; Telegram &middot; Discord</sub></p>
-
-## Everything else you get
-
-- **Repurpose**: videos you post outside TryPost are copied to your other networks automatically.
-- **Media sources**: upload from your device, Unsplash, Google Drive, Google Photos and Canva.
-- **Signatures and labels**: reusable hashtag and CTA blocks, color-coded labels to filter the calendar.
-- **Notes**: leave feedback on a post and the rest of the team gets an email.
-- **Webhooks**: get notified when a post is created, scheduled, published, fails or is deleted.
-- **16 languages**: English, Portuguese, Spanish, French, German, Italian, Dutch, Polish, Greek, Ukrainian, Russian, Turkish, Arabic, Japanese, Korean and Chinese.
-
-## Open source, with every feature
-
-TryPost is open source under AGPL-3.0. You can self-host it on your own servers and keep your posts, drafts and metrics on your infrastructure. The self-hosted version has every feature of TryPost Cloud: no paid tiers, no locked features.
-
-If you would rather not run servers, [TryPost Cloud](https://trypost.it) is the same product, hosted and updated for you.
-
-## Built by Paulo Castellano
-
-<img src="public/images/github/paulo.png" width="96" align="left" alt="Paulo Castellano">
-
-Hi, I'm Paulo, and I build TryPost in the open. Follow me for what is coming next to TryPost.
-
-<a href="https://www.linkedin.com/in/paulocastellano"><img src="public/images/github/follow-linkedin.png" height="44" alt="Follow Paulo on LinkedIn"></a>&nbsp;
-<a href="https://x.com/paulocastellano"><img src="public/images/github/follow-x.png" height="44" alt="Follow Paulo on X"></a>
-
-<br clear="left"/>
-
-## Community and contributing
-
-- **Questions or ideas?** Join the [Discord](https://trypost.it/discord) or open a [Discussion](https://github.com/trypostit/trypost/discussions).
-- **Found a bug?** Open an [issue](https://github.com/trypostit/trypost/issues).
-- **Want to help?** Pull requests of any size are welcome.
-
-Short on time? A ⭐ is the best way to help. It puts TryPost in front of more people.
-
-## License
-
-[GNU Affero General Public License v3.0](LICENSE.md). Use, modify, fork, self-host and redistribute, including commercially. If you run a modified version as a network service, make your changes available to its users (AGPL §13).
+OtalkPost는 [TryPost](https://github.com/trypostit/trypost)(Paulo Castellano 외 기여자, AGPL-3.0)를 기반으로 수정한 소프트웨어입니다.
+이 저장소도 [GNU Affero General Public License v3.0](LICENSE.md)을 따릅니다. 수정한 버전을 네트워크 서비스로 제공하므로,
+이용자는 이 저장소(https://github.com/OtalkPost/otalkpost)에서 서비스에 쓰인 소스 전체를 받을 수 있습니다(AGPL 13조).
+원본의 라이선스 문서([LICENSE.md](LICENSE.md))와 저자 정보(`composer.json`)는 그대로 유지합니다.
