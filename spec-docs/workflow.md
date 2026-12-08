@@ -214,6 +214,15 @@ bash .specify/scripts/bash/upstream-sync.sh signals <hash>  # 현재 HEAD 기준
 | `vite.config.ts` | `server.hmr.host: 'localhost'` | Docker 개발 서버(0.0.0.0)에서 Windows 브라우저가 HMR 스크립트를 열 수 있게 한다 |
 | `.github/workflows/workflow-check.yml` (새 파일) | 워크플로 구성 검사 CI | 워크플로 도입 |
 | `.claude/skills/`, `.agents/skills/`, `.cursor/skills/`의 `speckit-*` (새 디렉터리) | spec-kit 스킬과 `speckit-sync` | 워크플로 도입. 원본의 다른 스킬은 고치지 않는다 |
+| `lang/<17개 로캘>/*.php` | 값의 `TryPost`, `TryPost.it`를 `OtalkPost`로 바꿨다(키와 `auth.reviews`는 그대로). `channels.details.signature`는 "OtalkPost 팀"으로 다시 썼다 | 002 리브랜딩. 충돌하면 원본 쪽을 받은 뒤 값의 브랜드만 다시 바꾼다. `tests/Unit/BrandLeftoversTest.php`가 남은 흔적을 잡는다 |
+| `maizzle/components/header.html`, `footer.html`, `resources/views/mail/*.blade.php`(빌드 결과) | 로고 링크, 브랜드 이름, 꼬리말 링크(OtalkPost 홈페이지와 저장소만), 저작권 | 002 리브랜딩. 원본 쪽을 받은 뒤 Maizzle로 다시 빌드한다 |
+| `public/favicon.*`, `public/apple-touch-icon.png`, `public/images/trypost/*.png`, `public/images/emails/logo-header.png` | OtalkPost 임시 마크와 글자 로고(파일 이름은 그대로) | 002 리브랜딩. 원본이 이 파일을 바꾸면 우리 파일을 유지한다 |
+| `routes/ai.php` | MCP 경로 `/mcp/trypost` → `/mcp/otalkpost`(라우트 이름은 그대로) | 002 리브랜딩. 고객이 붙여 넣는 주소다 |
+| `config/app.php`, `config/mail.php`, `config/trypost.php`, `.env.example`, `docker/.env.docker.example` | 앱 주소, 발신 주소·이름, 약관·개인정보처리방침, User-Agent 기본값 | 002 리브랜딩 |
+| `app/Mcp/**`, `app/Support/PostPlatformMetaRules.php`, `app/Http/Middleware/Mcp/ChallengeChatGptToolCalls.php`, `app/Services/Http/SafeHttpFetcher.php`, 인사이트 내보내기 컨트롤러 | AI에 보이는 문장, User-Agent, CSV 파일 이름의 브랜드 | 002 리브랜딩. 식별자와 동작은 원본과 같다 |
+| `resources/js/**`의 로고, 도움말 메뉴, 문서 주소, MCP 클라이언트 목록(ChatGPT 숨김) 등 | 브랜드 표시와 링크 | 002 리브랜딩. 파일 목록은 `specs/002-otalkpost-rebrand/plan.md` 참조 |
+| `resources/changelog/` | 원본 소식 항목을 지웠다 | 002 리브랜딩. 원본이 새 소식을 추가하면 동기화 때 제외한다 |
+| `README.md` | OtalkPost 소개로 바꿨다 | 002 리브랜딩. 원본의 README 변경은 내용만 참고한다 |
 
 ## 표준을 다시 적용한다
 

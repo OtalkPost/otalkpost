@@ -145,7 +145,7 @@ cherry-pick과 adapt 뒤에는 그 커밋이 건드린 영역을 바로 검사�
 | `database/migrations/` | `php artisan migrate --pretend`로 SQL을 확인하고, 관련 기능 테스트를 실행한다 |
 | `resources/js/` | `npm run lint`, `npm run build`. 원본 커밋이 브라우저 테스트를 바꿨으면 그 파일만 `./vendor/bin/pest <파일>` |
 | 라우트·컨트롤러 | `php artisan wayfinder:generate` 뒤 `npm run build` |
-| `lang/` | `php artisan test --compact tests/Feature/App/SingleLineCopyTest.php`, `tests/Feature/App/LocalizationParityTest.php` |
+| `lang/`, `maizzle/`, `app/Mcp/` | `php artisan test --compact tests/Unit/BrandLeftoversTest.php tests/Feature/App/SingleLineCopyTest.php tests/Feature/App/LocalizationParityTest.php`. `BrandLeftoversTest`가 실패하면 원본 문구에 TryPost가 들어온 것이므로, 그 값을 OtalkPost로 바꿔 adapt한다 |
 | `maizzle/` | `cd maizzle && npm run build`, `php artisan test --compact tests/Feature/App/Mail/MailRenderingTest.php` |
 | `AGENTS.md`, `.ai/`, 에이전트 스킬 | `node .specify/scripts/check-workflow-wiring.mjs` |
 
