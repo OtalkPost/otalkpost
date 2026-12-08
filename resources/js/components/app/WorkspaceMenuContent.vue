@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import { Link, router, usePage } from '@inertiajs/vue3';
 import {
-    IconBrandDiscord,
     IconBrandGithub,
-    IconBulb,
     IconCheck,
     IconCoin,
     IconHelpCircle,
@@ -41,6 +39,7 @@ import {
 import { useChangelogDialog } from '@/composables/app/useChangelogDialog';
 import { clearAllComposerAutosaves } from '@/composables/app/useComposerAutosave';
 import { useWorkspaceAbilities } from '@/composables/app/useWorkspaceAbilities';
+import { DOCS_URL } from '@/lib/app/docs';
 import { openSupportChat } from '@/lib/app/supportChat';
 import { cn } from '@/lib/utils';
 import posthog from '@/posthog';
@@ -166,43 +165,17 @@ const showChatSupport = computed(() => page.props.selfHosted === false);
 const showChangelog = computed(() => Boolean(page.props.changelog));
 const { openList: openChangelog } = useChangelogDialog();
 
-const statusTheme = computed((): 'light' | 'dark' => {
-    if (currentTheme.value === 'dark') {
-        return 'dark';
-    }
-
-    if (currentTheme.value === 'system') {
-        return window.matchMedia('(prefers-color-scheme: dark)').matches
-            ? 'dark'
-            : 'light';
-    }
-
-    return 'light';
-});
-
 const supportLinks = [
     {
         key: 'help-center',
         label: 'sidebar.support.help_center',
-        href: 'https://docs.trypost.it',
+        href: DOCS_URL,
         icon: IconLifebuoy,
-    },
-    {
-        key: 'discord',
-        label: 'sidebar.support.discord',
-        href: 'https://trypost.it/discord',
-        icon: IconBrandDiscord,
-    },
-    {
-        key: 'feature-requests',
-        label: 'sidebar.support.feature_requests',
-        href: 'https://github.com/orgs/trypostit/discussions/categories/feature-requests',
-        icon: IconBulb,
     },
     {
         key: 'github',
         label: 'sidebar.support.github',
-        href: 'https://github.com/trypostit',
+        href: 'https://github.com/OtalkPost/otalkpost',
         icon: IconBrandGithub,
     },
 ];
@@ -498,36 +471,6 @@ const supportLinks = [
                             {{ $t(link.label) }}
                         </a>
                     </DropdownMenuItem>
-                    <template v-if="showChatSupport">
-                        <DropdownMenuSeparator />
-                        <DropdownMenuLabel
-                            class="px-2 py-1.5 text-xs font-medium tracking-normal text-muted-foreground normal-case"
-                            data-testid="sidebar-support-status-title"
-                        >
-                            {{ $t('sidebar.support.status') }}
-                        </DropdownMenuLabel>
-                        <DropdownMenuItem as-child>
-                            <a
-                                href="https://status.trypost.it"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                :aria-label="$t('sidebar.support.status')"
-                                data-testid="sidebar-support-status"
-                            >
-                                <iframe
-                                    :src="`https://status.trypost.it/badge?theme=${statusTheme}`"
-                                    :title="$t('sidebar.support.status')"
-                                    width="250"
-                                    height="30"
-                                    frameborder="0"
-                                    scrolling="no"
-                                    tabindex="-1"
-                                    class="pointer-events-none"
-                                    :style="{ colorScheme: statusTheme }"
-                                />
-                            </a>
-                        </DropdownMenuItem>
-                    </template>
                 </DropdownMenuSubContent>
             </DropdownMenuPortal>
         </DropdownMenuSub>

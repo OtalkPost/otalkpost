@@ -271,7 +271,7 @@ class ChannelController extends Controller
         ['bounds' => $bounds, 'range' => $current] = $analytics->resolveRange($workspace, $selection, [$accountKey], $clamped);
         $report = $analytics->execute($workspace, $current, $bounds, $account, $accountKey, $request->user()->week_starts_on, $filter);
         $sections = $export->execute($workspace, $report, $current, [$accountKey], $timezone, $filter);
-        $filename = 'trypost-insights-'.now($timezone)->toDateString().".{$format->value}";
+        $filename = 'otalkpost-insights-'.now($timezone)->toDateString().".{$format->value}";
 
         return response()->streamDownload(function () use ($format, $sections): void {
             $stream = fopen('php://output', 'wb');

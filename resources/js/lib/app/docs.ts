@@ -1,6 +1,6 @@
 import { Platform, type PlatformValue } from '@/types/platform';
 
-export const DOCS_URL = 'https://docs.trypost.it';
+export const DOCS_URL = 'https://docs.otalkpost.com';
 
 // Anchors of the per-network sections in the media knowledge-base page. The
 // two Instagram and two LinkedIn variants share one section each.

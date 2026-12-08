@@ -186,22 +186,18 @@ test('the user menu has a help and support submenu with the support links', func
         )),
         'chat' => elementsMap($page, '@sidebar-support-chat', 'true') !== [],
         'status' => elementsMap($page, '@sidebar-support-status iframe', "element.getAttribute('src')")[0] ?? null,
-        'statusColorScheme' => elementsMap($page, '@sidebar-support-status iframe', 'element.style.colorScheme')[0] ?? null,
         'titles' => array_values(array_filter(
             ['help', 'community', 'status'],
             fn (string $key) => elementsMap($page, "@sidebar-support-{$key}-title", 'true') !== [],
         )),
     ];
 
-    expect($links['titles'])->toBe($selfHosted ? ['help', 'community'] : ['help', 'community', 'status'])
+    expect($links['titles'])->toBe(['help', 'community'])
         ->and($links['chat'])->toBe(! $selfHosted)
-        ->and($links['status'])->toBe($selfHosted ? null : 'https://status.trypost.it/badge?theme=light')
-        ->and($links['statusColorScheme'])->toBe($selfHosted ? null : 'light')
+        ->and($links['status'])->toBeNull()
         ->and($links['links'])->toBe([
-            'https://docs.trypost.it',
-            'https://trypost.it/discord',
-            'https://github.com/orgs/trypostit/discussions/categories/feature-requests',
-            'https://github.com/trypostit',
+            'https://docs.otalkpost.com',
+            'https://github.com/OtalkPost/otalkpost',
         ]);
 
     $page->assertNoJavaScriptErrors();

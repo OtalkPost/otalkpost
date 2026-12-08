@@ -64,8 +64,8 @@ return [
     */
 
     'legal' => [
-        'terms_url' => ConfigEnvironment::baseUrl('LEGAL_TERMS_URL', 'https://trypost.it/terms'),
-        'privacy_url' => ConfigEnvironment::baseUrl('LEGAL_PRIVACY_URL', 'https://trypost.it/privacy'),
+        'terms_url' => ConfigEnvironment::baseUrl('LEGAL_TERMS_URL', 'https://otalkpost.com/terms'),
+        'privacy_url' => ConfigEnvironment::baseUrl('LEGAL_PRIVACY_URL', 'https://otalkpost.com/privacy'),
     ],
 
     /*
@@ -321,12 +321,12 @@ return [
     |--------------------------------------------------------------------------
     |
     | Branded User-Agent applied to outbound HTTP from workspace webhooks so
-    | recipients know the request came from TryPost.it. Self-hosters can
+    | recipients know the request came from OtalkPost. Self-hosters can
     | override it.
     |
     */
 
-    'user_agent' => env('TRYPOST_USER_AGENT', 'TryPost.it/1.0 (+https://trypost.it)'),
+    'user_agent' => env('TRYPOST_USER_AGENT', 'OtalkPost/1.0 (+https://otalkpost.com)'),
 
     /*
     |--------------------------------------------------------------------------
