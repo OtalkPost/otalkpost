@@ -10,7 +10,7 @@ import { useTourOnScreen, useTourProgress } from '@/composables/app/tours/useTou
 import { useBelowBreakpoint } from '@/composables/app/useBreakpoint';
 import { fireCelebration } from '@/lib/app/confetti';
 import { filled } from '@/lib/helpers';
-import { claudeMcpClient, mcpAppLogos, mcpClients } from '@/lib/mcpClients';
+import { claudeMcpClient, mcpAppLogos, mcpClients, otherMcpClient } from '@/lib/mcpClients';
 import {
     show as showConnectionStatus,
     store as storePromptAnswer,
@@ -26,7 +26,18 @@ interface McpConnectionStatus {
  * The apps people connect most, best known first, as a row of overlapping
  * avatars on top of the card: each one sits over the next.
  */
-const AVATAR_APPS = ['chatgpt', 'claude', 'grok', 'gemini', 'cursor', 'n8n'];
+const AVATAR_APPS = ['claude', 'grok', 'gemini', 'cursor', 'n8n'];
+
+/** The connect buttons: the apps with their own steps, then any other app by its URL. */
+const PROMPT_CLIENTS: McpClient[] = [...mcpClients, otherMcpClient];
+
+const clientLabel = (client: McpClient, t: (key: string) => string): string => {
+    if (client.labelKey) {
+        return t(client.label);
+    }
+
+    return client.label;
+};
 
 const avatars: McpAppLogo[] = AVATAR_APPS.flatMap((id) =>
     mcpAppLogos.filter((app) => app.id === id),
@@ -250,7 +261,7 @@ onBeforeUnmount(() => {
 
                 <div class="mt-4 grid grid-cols-2 gap-2">
                     <Button
-                        v-for="client in mcpClients"
+                        v-for="client in PROMPT_CLIENTS"
                         :key="client.id"
                         type="button"
                         :class="client.brandButtonClass"
@@ -261,7 +272,7 @@ onBeforeUnmount(() => {
                             :is="client.logo"
                             class="size-4 fill-current"
                         />
-                        {{ client.label }}
+                        {{ clientLabel(client, $t) }}
                     </Button>
                 </div>
             </aside>

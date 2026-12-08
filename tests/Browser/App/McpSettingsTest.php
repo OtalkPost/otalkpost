@@ -107,16 +107,16 @@ test('the MCP settings open on the connected tab, whose empty state leads to the
         ->click('@mcp-connected-empty-connect');
     waitFor($page, '@mcp-connect-claude');
 
-    expect(mcpSettingsTestIds($page, '[data-testid^=mcp-primary-client-]'))->toBe(['mcp-primary-client-claude', 'mcp-primary-client-chatgpt', 'mcp-primary-client-other']);
+    expect(mcpSettingsTestIds($page, '[data-testid^=mcp-primary-client-]'))->toBe(['mcp-primary-client-claude', 'mcp-primary-client-other']);
 
     $page->assertAttribute('@mcp-tab-connect', 'aria-selected', 'true')
         ->assertSeeIn('@settings-page-learn-more', __('common.learn_more'))
-        ->assertAttribute('@settings-page-learn-more', 'href', 'https://docs.trypost.it/ai/introduction');
+        ->assertAttribute('@settings-page-learn-more', 'href', 'https://docs.otalkpost.com/ai/introduction');
 
     $page->click('@mcp-connect-claude');
     waitFor($page, '@mcp-dialog-waiting');
 
-    $page->assertSeeIn('@mcp-dialog', 'Connect TryPost to Claude')
+    $page->assertSeeIn('@mcp-dialog', 'Connect OtalkPost to Claude')
         ->assertSeeIn('@mcp-dialog-url', route('mcp.trypost'))
         ->keys('@mcp-dialog', 'Escape');
 
@@ -127,7 +127,7 @@ test('the MCP settings open on the connected tab, whose empty state leads to the
 
     $page->assertSeeIn('@mcp-dialog', __('mcp.other_dialog_title'))
         ->assertVisible('@mcp-dialog-step-add')
-        ->assertSeeIn('@mcp-dialog-name', 'TryPost')
+        ->assertSeeIn('@mcp-dialog-name', 'OtalkPost')
         ->assertSeeIn('@mcp-dialog-config', '"mcpServers"')
         ->assertSeeIn('@mcp-dialog-config', route('mcp.trypost'))
         ->assertMissing('@mcp-dialog-open')
@@ -150,12 +150,12 @@ test('a new connection closes the connect dialog and shows the connected tab', f
     waitFor($page, '@mcp-connected-empty-connect');
 
     $page->click('@mcp-connected-empty-connect');
-    waitFor($page, '@mcp-connect-chatgpt');
+    waitFor($page, '@mcp-connect-claude');
 
-    $page->click('@mcp-connect-chatgpt');
+    $page->click('@mcp-connect-claude');
     waitFor($page, '@mcp-dialog-waiting');
 
-    $clientId = mcpOauthClient('ChatGPT');
+    $clientId = mcpOauthClient('Claude');
     mcpAccessToken($user, $clientId, $workspace);
 
     waitFor($page, '@confetti-canvas');

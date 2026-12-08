@@ -18,10 +18,6 @@ import Opencode from '@thesvg/vue/opencode';
 import { filled } from '@/lib/helpers';
 import type { McpAppLogo, McpClient } from '@/types/app/mcp';
 
-/** TryPost's page in the ChatGPT app store. */
-const CHATGPT_APP_URL =
-    'https://chatgpt.com/plugins/plugin_asdk_app_6ad0fbec07f4819191139b8a00f5f129';
-
 /** Opens Claude straight on the "Add custom connector" dialog. */
 const CLAUDE_ADD_CONNECTOR_URL =
     'https://claude.ai/new?modal=add-custom-connector#customize/connectors/yours';
@@ -41,18 +37,7 @@ export const claudeMcpClient: McpClient = {
  * card that invites the user to connect an AI (`McpPromptTour`).
  * `settingsUrl` is where the user adds a connector in that client.
  */
-export const mcpClients: McpClient[] = [
-    claudeMcpClient,
-    {
-        id: 'chatgpt',
-        label: 'ChatGPT',
-        logo: OpenaiChatgpt,
-        settingsUrl: CHATGPT_APP_URL,
-        listed: true,
-        brandButtonClass:
-            'bg-black text-white hover:bg-black/80 dark:bg-white dark:text-black dark:hover:bg-white/85',
-    },
-];
+export const mcpClients: McpClient[] = [claudeMcpClient];
 
 /** Any other MCP-capable app: it gets the name, URL and config to paste. */
 export const otherMcpClient: McpClient = {
@@ -80,6 +65,7 @@ export const mcpAppLogos: McpAppLogo[] = [
     { id: 'composio', name: 'composio', logo: Composio, logoClass: '[&_path]:fill-current [&_path]:stroke-current' },
     { id: 'glama', name: 'glama', logo: Glama },
     { id: 'hermes', name: 'hermes', logo: NousresearchHermes },
+    { id: 'chatgpt', name: 'chatgpt', logo: OpenaiChatgpt },
     ...mcpClients.map((client) => ({ id: client.id, name: client.label.toLowerCase(), logo: client.logo })),
 ];
 

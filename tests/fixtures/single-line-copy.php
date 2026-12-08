@@ -296,6 +296,7 @@ return [
     'welcome.goals.stay_on_brand' => 31,
     'welcome.goals.use_mcp' => 36,
     'mcp.connect_other' => 10,
+    'mcp.other_clients_title' => 17,
     'mcp.tabs.connected' => 23,
     'mcp.tabs.connect' => 21,
     'tours.mcp.prompt.steps.card.not_now' => 11,

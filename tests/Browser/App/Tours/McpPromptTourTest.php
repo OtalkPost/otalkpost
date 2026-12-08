@@ -38,11 +38,14 @@ test('a new user is invited to connect an AI, and closing it hides it for good i
 
     $layers = elementsMap($page, '@mcp-prompt-avatars [data-testid]', 'Number(getComputedStyle(element).zIndex)');
 
-    expect(mcpPromptAvatars($page))->toBe(['chatgpt', 'claude', 'grok', 'gemini', 'cursor', 'n8n'])
+    expect(mcpPromptAvatars($page))->toBe(['claude', 'grok', 'gemini', 'cursor', 'n8n'])
         ->and($layers)->toBe(collect($layers)->sortDesc()->values()->all())
         ->and(array_unique($layers))->toHaveCount(count($layers));
 
     $page->assertSeeIn('@mcp-prompt', __('tours.mcp.prompt.steps.card.title'))
+        ->assertVisible('@mcp-prompt-connect-claude')
+        ->assertVisible('@mcp-prompt-connect-other')
+        ->assertMissing('@mcp-prompt-connect-chatgpt')
         ->click('@mcp-prompt-close');
     waitForGone($page, '@mcp-prompt');
 
@@ -234,8 +237,8 @@ test('the steps stay open while nothing connected, even when the account loses a
     $this->actingAs($user);
 
     $page = visit(route('app.calendar'))->resize(1280, 900);
-    waitFor($page, '@mcp-prompt-connect-chatgpt');
-    $page->click('@mcp-prompt-connect-chatgpt');
+    waitFor($page, '@mcp-prompt-connect-claude');
+    $page->click('@mcp-prompt-connect-claude');
     waitFor($page, '@mcp-dialog');
 
     $user->account->subscriptions()->delete();
