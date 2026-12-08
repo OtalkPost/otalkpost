@@ -9,6 +9,13 @@ import { defineConfig } from 'vite';
 import { buildInfo } from './vite/build-info';
 
 export default defineConfig({
+    // The Docker dev server listens on 0.0.0.0, which a Windows browser cannot open:
+    // without this host the hot file sends the page's scripts there.
+    server: {
+        hmr: {
+            host: 'localhost',
+        },
+    },
     plugins: [
         laravel({
             input: ['resources/js/app.ts', 'resources/css/app.css'],
