@@ -24,8 +24,8 @@ return [
     'blocked_contact' => 'サポートに問い合わせる',
 
     'flash' => [
-        'welcome' => 'TryPost へようこそ！',
-        'welcome_trial' => 'TryPost へようこそ！トライアルが開始されました。',
+        'welcome' => 'OtalkPost へようこそ！',
+        'welcome_trial' => 'OtalkPost へようこそ！トライアルが開始されました。',
     ],
 
     'legal' => '続行すると、<a href=":terms_url" target="_blank">利用規約</a>および<a href=":privacy_url" target="_blank">プライバシーポリシー</a>に同意したものとみなされます。',
@@ -64,7 +64,7 @@ return [
     'github_email_unavailable' => 'GitHub からメールアドレスを取得できませんでした。GitHub のメールアドレスを公開するか、email スコープを許可してから、もう一度お試しください。',
 
     'login' => [
-        'title' => 'TryPost にログイン',
+        'title' => 'OtalkPost にログイン',
         'page_title' => 'ログイン',
         'email' => 'メールアドレス',
         'password' => 'パスワード',
@@ -78,7 +78,7 @@ return [
     ],
 
     'register' => [
-        'title' => 'TryPost アカウントを作成',
+        'title' => 'OtalkPost アカウントを作成',
         'page_title' => '登録',
         'name' => '名前',
         'name_placeholder' => '氏名',

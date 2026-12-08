@@ -103,32 +103,29 @@ export const paintPanel = (context: CanvasRenderingContext2D): Box => {
     return panel;
 };
 
-/** The grid the logo's paths are drawn on. */
+/** The grid the mark is drawn on, the `viewBox` of `AppLogo.vue`. */
 const LOGO_GRID = 410;
 
-/** The TryPost mark, the four quarters of `AppLogo.vue`. */
-export const paintLogo = (context: CanvasRenderingContext2D, at: Point, size: number): void => {
-    const quarters: [string, string][] = [
-        ['M410 109.736V410H128.863L410 109.736Z', '#3660E0'],
-        ['M410 0H281.138L205 81.3178L410 300.264V0Z', '#855ED4'],
-        ['M0 0V300.264L205 81.3178L281.138 0H0Z', '#FFCC33'],
-        ['M0 109.736V410H128.862L205 328.682L0 109.736Z', '#F39200'],
-    ];
+/** The OtalkPost mark, the ring of `AppLogo.vue`. */
+export const paintLogo = (
+    context: CanvasRenderingContext2D,
+    at: Point,
+    size: number,
+): void => {
+    const centre = LOGO_GRID / 2;
 
     context.save();
-    context.beginPath();
-    context.arc(at.x + size / 2, at.y + size / 2, size / 2, 0, Math.PI * 2);
-    context.clip();
-    context.fillStyle = surface();
-    context.fillRect(at.x, at.y, size, size);
     context.translate(at.x, at.y);
     context.scale(size / LOGO_GRID, size / LOGO_GRID);
-
-    for (const [path, color] of quarters) {
-        context.fillStyle = color;
-        context.fill(new Path2D(path));
-    }
-
+    context.beginPath();
+    context.arc(centre, centre, centre, 0, Math.PI * 2);
+    context.fillStyle = '#3660E0';
+    context.fill();
+    context.beginPath();
+    context.arc(centre, centre, 104, 0, Math.PI * 2);
+    context.lineWidth = 58;
+    context.strokeStyle = '#FFFFFF';
+    context.stroke();
     context.restore();
 };
 

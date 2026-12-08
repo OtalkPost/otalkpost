@@ -24,8 +24,8 @@ return [
     'blocked_contact' => 'Написати в підтримку',
 
     'flash' => [
-        'welcome' => 'Ласкаво просимо до TryPost!',
-        'welcome_trial' => 'Ласкаво просимо до TryPost! Ваш пробний період розпочато.',
+        'welcome' => 'Ласкаво просимо до OtalkPost!',
+        'welcome_trial' => 'Ласкаво просимо до OtalkPost! Ваш пробний період розпочато.',
     ],
 
     'legal' => 'Продовжуючи, ви погоджуєтеся з нашими <a href=":terms_url" target="_blank">Умовами використання</a> та <a href=":privacy_url" target="_blank">Політикою конфіденційності</a>.',
@@ -64,7 +64,7 @@ return [
     'github_email_unavailable' => 'Не вдалося отримати ваш email з GitHub. Зробіть email публічним або надайте доступ до email, потім спробуйте ще раз.',
 
     'login' => [
-        'title' => 'Вхід у TryPost',
+        'title' => 'Вхід у OtalkPost',
         'page_title' => 'Вхід',
         'email' => 'Адреса email',
         'password' => 'Пароль',
@@ -78,7 +78,7 @@ return [
     ],
 
     'register' => [
-        'title' => 'Створіть акаунт TryPost',
+        'title' => 'Створіть акаунт OtalkPost',
         'page_title' => 'Реєстрація',
         'name' => 'Ім’я',
         'name_placeholder' => 'Повне ім’я',

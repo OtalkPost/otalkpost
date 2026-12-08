@@ -110,7 +110,7 @@ const last24hStats = computed((): AdminStat[] => publishingStats(props.dashboard
 
     <AdminLayout
         title="Dashboard"
-        description="How TryPost is doing right now."
+        description="How OtalkPost is doing right now."
     >
         <div class="flex flex-col gap-6" data-testid="admin-dashboard">
             <AnalyticsSection title="Needs attention" flush>

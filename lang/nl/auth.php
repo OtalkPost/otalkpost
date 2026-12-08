@@ -24,8 +24,8 @@ return [
     'blocked_contact' => 'Neem contact op met support',
 
     'flash' => [
-        'welcome' => 'Welkom bij TryPost!',
-        'welcome_trial' => 'Welkom bij TryPost! Je proefperiode is gestart.',
+        'welcome' => 'Welkom bij OtalkPost!',
+        'welcome_trial' => 'Welkom bij OtalkPost! Je proefperiode is gestart.',
     ],
 
     'legal' => 'Door door te gaan ga je akkoord met onze <a href=":terms_url" target="_blank">Servicevoorwaarden</a> en <a href=":privacy_url" target="_blank">Privacybeleid</a>.',
@@ -64,7 +64,7 @@ return [
     'github_email_unavailable' => 'Kan je e-mailadres niet ophalen van GitHub. Maak je GitHub-e-mailadres openbaar of verleen de e-mailscope en probeer het opnieuw.',
 
     'login' => [
-        'title' => 'Inloggen bij TryPost',
+        'title' => 'Inloggen bij OtalkPost',
         'page_title' => 'Inloggen',
         'email' => 'E-mailadres',
         'password' => 'Wachtwoord',
@@ -78,7 +78,7 @@ return [
     ],
 
     'register' => [
-        'title' => 'Maak een TryPost-account',
+        'title' => 'Maak een OtalkPost-account',
         'page_title' => 'Registreren',
         'name' => 'Naam',
         'name_placeholder' => 'Volledige naam',

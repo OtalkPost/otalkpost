@@ -157,7 +157,7 @@ const hasErrors = computed(() => filled(props.stats.top_errors));
 
     <AdminLayout
         title="Publishing"
-        description="What TryPost sent to the networks, across every workspace."
+        description="What OtalkPost sent to the networks, across every workspace."
     >
         <div class="flex flex-col gap-6" data-testid="admin-publishing">
             <div

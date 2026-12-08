@@ -44,7 +44,7 @@ const keptQuery = (openTab: UserInsightsTab): Record<string, string> => ({ tab: 
 <template>
     <Head title="People insights" />
 
-    <AdminLayout title="Insights" description="How the accounts use TryPost, and which may leave.">
+    <AdminLayout title="Insights" description="How the accounts use OtalkPost, and which may leave.">
         <PageTabs
             :model-value="tab"
             :tabs="TABS"

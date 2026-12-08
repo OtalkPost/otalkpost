@@ -113,7 +113,7 @@ export type ShareCardOptions = Omit<ShareMetricOption, 'caption'> & {
     subject: string;
     /** The period, as the page prints it. */
     range: string;
-    /** The signature: "Made with TryPost", translated. */
+    /** The signature: "Made with OtalkPost", translated. */
     mark: string;
 };
 

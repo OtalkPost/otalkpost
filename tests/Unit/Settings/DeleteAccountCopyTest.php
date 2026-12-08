@@ -35,23 +35,23 @@ $accountDeleteInvitedMemberMarkers = [
  * @var array<string, string>
  */
 $workspaceDeleteConditionalMemberMarkers = [
-    'en' => 'without another TryPost workspace',
-    'uk' => 'без іншого workspace у TryPost',
-    'pt-BR' => 'sem outro workspace no TryPost',
-    'es' => 'sin otro workspace en TryPost',
-    'fr' => 'sans autre workspace TryPost',
-    'de' => 'ohne anderen TryPost-Workspace',
-    'it' => 'senza un altro workspace TryPost',
-    'nl' => 'zonder andere TryPost-workspace',
-    'pl' => 'bez innego workspace w TryPost',
-    'el' => 'χωρίς άλλο workspace στο TryPost',
-    'ja' => '別のTryPostワークスペースがない',
-    'ko' => '다른 TryPost 워크스페이스가 없는',
-    'zh' => '没有其他 TryPost 工作区',
-    'ru' => 'без другого workspace в TryPost',
-    'tr' => 'Başka bir TryPost workspace',
-    'ar' => 'مساحة عمل أخرى في TryPost',
-    'id' => 'tanpa workspace TryPost lain',
+    'en' => 'without another OtalkPost workspace',
+    'uk' => 'без іншого workspace у OtalkPost',
+    'pt-BR' => 'sem outro workspace no OtalkPost',
+    'es' => 'sin otro workspace en OtalkPost',
+    'fr' => 'sans autre workspace OtalkPost',
+    'de' => 'ohne anderen OtalkPost-Workspace',
+    'it' => 'senza un altro workspace OtalkPost',
+    'nl' => 'zonder andere OtalkPost-workspace',
+    'pl' => 'bez innego workspace w OtalkPost',
+    'el' => 'χωρίς άλλο workspace στο OtalkPost',
+    'ja' => '別のOtalkPostワークスペースがない',
+    'ko' => '다른 OtalkPost 워크스페이스가 없는',
+    'zh' => '没有其他 OtalkPost 工作区',
+    'ru' => 'без другого workspace в OtalkPost',
+    'tr' => 'Başka bir OtalkPost workspace',
+    'ar' => 'مساحة عمل أخرى في OtalkPost',
+    'id' => 'tanpa workspace OtalkPost lain',
 ];
 
 test('workspace delete members warning describes conditional permanent deletion', function () {
@@ -59,7 +59,7 @@ test('workspace delete members warning describes conditional permanent deletion'
 
     expect($warning)
         ->toContain('lose access')
-        ->toContain('without another TryPost workspace')
+        ->toContain('without another OtalkPost workspace')
         ->toContain('permanently deleted')
         ->not->toContain('personal account');
 });

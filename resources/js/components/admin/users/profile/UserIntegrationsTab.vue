@@ -148,7 +148,7 @@ const mediaSources = computed(() =>
 
         <SettingsSection
             title="AI apps (MCP)"
-            description="The AI apps connected to TryPost with this user's account."
+            description="The AI apps connected to OtalkPost with this user's account."
         >
             <EmptyMessage v-if="blank(data.mcp_apps)">No AI app connected.</EmptyMessage>
             <ul v-else class="flex flex-col gap-2">

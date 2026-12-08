@@ -8,6 +8,7 @@ import {
 } from '@tabler/icons-vue';
 import { computed } from 'vue';
 
+import AppLogo from '@/components/app/AppLogo.vue';
 import PlatformLogo from '@/components/PlatformLogo.vue';
 import { Button } from '@/components/ui/button';
 import { DialogDescription, DialogTitle } from '@/components/ui/dialog';
@@ -146,12 +147,7 @@ const mediaUrl = computed(() => mediaLimitsDocsUrl(value.value));
                         {{ $t(`${copyKey}.tip`) }}
                     </blockquote>
                     <figcaption class="flex items-center gap-2">
-                        <img
-                            src="/images/reviews/paulo-castellano.jpg"
-                            alt=""
-                            class="size-8 rounded-lg object-cover"
-                            loading="lazy"
-                        />
+                        <AppLogo variant="mark" class="text-[28px]" />
                         <span
                             class="text-sm leading-[21px] font-medium text-foreground"
                             >{{ $t('channels.details.signature') }}</span

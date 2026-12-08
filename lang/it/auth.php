@@ -24,8 +24,8 @@ return [
     'blocked_contact' => 'Contatta il supporto',
 
     'flash' => [
-        'welcome' => 'Benvenuto su TryPost!',
-        'welcome_trial' => 'Benvenuto su TryPost! La tua prova è iniziata.',
+        'welcome' => 'Benvenuto su OtalkPost!',
+        'welcome_trial' => 'Benvenuto su OtalkPost! La tua prova è iniziata.',
     ],
 
     'legal' => 'Continuando, accetti i nostri <a href=":terms_url" target="_blank">Termini di servizio</a> e la nostra <a href=":privacy_url" target="_blank">Informativa sulla privacy</a>.',
@@ -64,7 +64,7 @@ return [
     'github_email_unavailable' => 'Impossibile recuperare la tua email da GitHub. Rendi pubblica la tua email GitHub o concedi l\'ambito email, poi riprova.',
 
     'login' => [
-        'title' => 'Accedi a TryPost',
+        'title' => 'Accedi a OtalkPost',
         'page_title' => 'Accedi',
         'email' => 'Indirizzo email',
         'password' => 'Password',
@@ -78,7 +78,7 @@ return [
     ],
 
     'register' => [
-        'title' => 'Crea un account TryPost',
+        'title' => 'Crea un account OtalkPost',
         'page_title' => 'Registrati',
         'name' => 'Nome',
         'name_placeholder' => 'Nome completo',

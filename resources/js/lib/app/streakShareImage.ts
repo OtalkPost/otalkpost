@@ -2,7 +2,7 @@
  * The image a posting streak shares: the streak popover's band art (violet,
  * a light blob, a darker wedge and white and dark confetti) as the whole
  * background, with translucent tiles over it, the number in the largest one,
- * the unit and a line under it, signed with the TryPost logo. Drawn on a
+ * the unit and a line under it, signed with the OtalkPost logo. Drawn on a
  * canvas like the Insights share cards.
  */
 
@@ -205,14 +205,14 @@ const paintSignature = (context: CanvasRenderingContext2D): void => {
 
     context.font = font;
 
-    const width = logo + 16 + context.measureText('TryPost').width;
+    const width = logo + 16 + context.measureText('OtalkPost').width;
     const left = (SIZE.width - width) / 2;
     const centre = SIZE.height - 150;
 
     paintLogo(context, { x: left, y: centre - logo / 2 }, logo);
     writeText(
         context,
-        'TryPost',
+        'OtalkPost',
         { x: left + logo + 16, y: centre + 2 },
         {
             font,
@@ -222,12 +222,12 @@ const paintSignature = (context: CanvasRenderingContext2D): void => {
     );
 };
 
-/** The streak image as a PNG file, named after the streak: `trypost-streak-20-weeks.png`. */
+/** The streak image as a PNG file, named after the streak: `otalkpost-streak-20-weeks.png`. */
 export const streakShareFile = async (
     weeks: number,
     texts: { number: string; unit: string; tagline: string },
 ): Promise<File> => {
-    await loadFonts(`${texts.number} ${texts.unit} ${texts.tagline} TryPost`);
+    await loadFonts(`${texts.number} ${texts.unit} ${texts.tagline} OtalkPost`);
 
     const canvas = document.createElement('canvas');
 
@@ -248,7 +248,7 @@ export const streakShareFile = async (
 
     return canvasToFile(
         canvas,
-        `trypost-streak-${weeks}-weeks.png`,
+        `otalkpost-streak-${weeks}-weeks.png`,
         'image/png',
     );
 };
