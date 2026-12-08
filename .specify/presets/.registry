@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "presets": {
+    "project-workflow": {
+      "version": "1.5.0",
+      "source": "local",
+      "manifest_hash": "sha256:0454d7b9fd3da3819d0286f33d38fa564de4e3f7d3672e7c843d9a34f5d8f0f4",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "claude": [
+          "speckit.specify",
+          "speckit.plan",
+          "speckit.tasks",
+          "speckit.implement",
+          "speckit.clarify",
+          "speckit.analyze",
+          "speckit.checklist",
+          "speckit.constitution",
+          "speckit.converge"
+        ],
+        "codex": [
+          "speckit.specify",
+          "speckit.plan",
+          "speckit.tasks",
+          "speckit.implement",
+          "speckit.clarify",
+          "speckit.analyze",
+          "speckit.checklist",
+          "speckit.constitution",
+          "speckit.converge"
+        ],
+        "cursor-agent": [
+          "speckit.specify",
+          "speckit.plan",
+          "speckit.tasks",
+          "speckit.implement",
+          "speckit.clarify",
+          "speckit.analyze",
+          "speckit.checklist",
+          "speckit.constitution",
+          "speckit.converge"
+        ]
+      },
+      "registered_skills": {
+        "claude": [
+          "speckit-specify",
+          "speckit-plan",
+          "speckit-tasks",
+          "speckit-implement",
+          "speckit-clarify",
+          "speckit-analyze",
+          "speckit-checklist",
+          "speckit-constitution",
+          "speckit-converge"
+        ],
+        "codex": [
+          "speckit-specify",
+          "speckit-plan",
+          "speckit-tasks",
+          "speckit-implement",
+          "speckit-clarify",
+          "speckit-analyze",
+          "speckit-checklist",
+          "speckit-constitution",
+          "speckit-converge"
+        ],
+        "cursor-agent": [
+          "speckit-specify",
+          "speckit-plan",
+          "speckit-tasks",
+          "speckit-implement",
+          "speckit-clarify",
+          "speckit-analyze",
+          "speckit-checklist",
+          "speckit-constitution",
+          "speckit-converge"
+        ]
+      },
+      "installed_at": "2026-12-08T13:24:32.645632+00:00"
+    }
+  }
+}

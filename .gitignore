@@ -32,3 +32,11 @@ yarn-error.log
 /.zed
 /docs/
 /.superpowers/
+
+
+# spec-workflow v1.5.0: local state and scratch, never portable project instructions
+/.specify/feature.json
+/.worktrees/
+/.superpowers/
+/docs/superpowers/
+/.claude/settings.local.json

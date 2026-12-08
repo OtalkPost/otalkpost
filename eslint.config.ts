@@ -12,6 +12,7 @@ export default defineConfigWithVueTs(
             'node_modules',
             'public',
             'tailwind.config.js',
+            '.specify/**',
             'resources/js/components/ui/*',
             // Wayfinder regenerates these on every build with import order
             // matching PHP file scan, not alphabetical. Excluding them avoids
